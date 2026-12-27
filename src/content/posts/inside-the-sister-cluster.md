@@ -1,9 +1,10 @@
 ---
+title: Inside the Lab Sister Cluster
 author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:55:00Z
-title: Inside the Lab Sister Cluster
+modDatetime: ''
 featured: false
-draft: true
+draft: false
 tags:
   - infra
   - systems
