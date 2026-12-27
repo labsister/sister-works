@@ -34,6 +34,10 @@ Sunshine and Moonlight assume remote gaming, where full input control is the poi
 
 ## Using it in the lab
 
+![mirror.sister.works controller UI showing all seven displays active](/images/mirror-web-ui.png)
+
+*Controller UI with placeholder hostnames and documentation IPs (`192.0.2.0/24`).*
+
 1. Connect to the lab network and open `mirror.sister.works`.
 2. On your first run, pair your laptop's Sunshine host with the relays (the UI blocks accidental re-pairing if you are already paired).
 3. Start mirroring to all seven displays or target a single host.
