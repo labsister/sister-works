@@ -50,7 +50,7 @@
   <rect class="hdr-bar" x="210" y="18" width="340" height="28"/>
   <text class="hdr-title" x="224" y="36">Presenter laptop</text>
   <text class="hdr-meta" x="536" y="36" text-anchor="end">Sunshine host</text>
-  <text class="s" x="224" y="63">Encodes 2 streams · keyboard, mouse &amp; controller disabled</text>
+  <text class="s" x="224" y="63">Encodes 2 streams + audio · input disabled (view-only)</text>
 
   <!-- Orthogonal edges to relays -->
   <path class="e-coral" d="M 305 76 V 98 H 188 V 118" marker-end="url(#m-coral)"/>
@@ -84,28 +84,28 @@
 
   <!-- Hairline-joined display strip A -->
   <rect class="cell" x="44" y="198" width="96" height="42"/>
-  <text class="t" x="92" y="216" text-anchor="middle">Display 1</text>
+  <text class="t" x="92" y="216" text-anchor="middle">Host 1</text>
   <text class="s" x="92" y="231" text-anchor="middle">Moonlight</text>
 
   <rect class="cell" x="140" y="198" width="96" height="42"/>
-  <text class="t" x="188" y="216" text-anchor="middle">Display 2</text>
+  <text class="t" x="188" y="216" text-anchor="middle">Host 2</text>
   <text class="s" x="188" y="231" text-anchor="middle">Moonlight</text>
 
   <rect class="cell" x="236" y="198" width="96" height="42"/>
-  <text class="t" x="284" y="216" text-anchor="middle">Display 3</text>
-  <text class="s" x="284" y="231" text-anchor="middle">Moonlight</text>
+  <text class="t" x="284" y="216" text-anchor="middle">Host 3</text>
+  <text class="s" x="284" y="231" text-anchor="middle">Relay B host</text>
 
   <!-- Hairline-joined display strip B -->
   <rect class="cell" x="428" y="198" width="96" height="42"/>
-  <text class="t" x="476" y="216" text-anchor="middle">Display 4</text>
+  <text class="t" x="476" y="216" text-anchor="middle">Host 4</text>
   <text class="s" x="476" y="231" text-anchor="middle">Moonlight</text>
 
   <rect class="cell" x="524" y="198" width="96" height="42"/>
-  <text class="t" x="572" y="216" text-anchor="middle">Display 5</text>
+  <text class="t" x="572" y="216" text-anchor="middle">Host 5</text>
   <text class="s" x="572" y="231" text-anchor="middle">Moonlight</text>
 
   <rect class="cell" x="620" y="198" width="96" height="42"/>
-  <text class="t" x="668" y="216" text-anchor="middle">Display 6</text>
+  <text class="t" x="668" y="216" text-anchor="middle">Host 6</text>
   <text class="s" x="668" y="231" text-anchor="middle">Moonlight</text>
 
   <!-- Bottom hairline footer -->

@@ -7,47 +7,47 @@ draft: true
 tags:
   - infra
   - systems
-description: A high-level tour of Lab Sister's seven-node bare-metal Linux cluster, how services are organized, and how we deploy without exposing ports.
+description: How Lab Sister runs seven bare-metal Linux hosts with Terraform, Ansible, Grafana Alloy, nightly backups, and Cloudflare Tunnel.
 ---
 
-Lab Sister runs its own seven-node bare-metal Linux cluster inside the lab. Rather than treating every practicum service as a one-off box under someone's desk, we manage the cluster as a single infrastructure project with clear node roles, declarative configuration, and centralized observability.
-
-## Why bare-metal?
-
-Our courses cover operating systems, networking, and distributed systems — running our own hardware gives assistants direct experience with Linux administration, container orchestration, storage, and failure recovery that managed cloud consoles abstract away.
-
-## Node roles
-
-The cluster splits responsibilities across seven active Linux machines:
+Lab Sister runs seven bare-metal Linux machines on a private campus subnet. Instead of maintaining standalone boxes by hand, we manage them as one repository with Terraform for state and provisioning, Ansible for host configuration, and Grafana for observability.
 
 ![Lab Sister seven-node cluster architecture](/images/sister-cluster-architecture.svg)
 
-- **Git & CI host:** Runs our internal Git server and automation services.
-- **Database host:** Runs shared PostgreSQL storage with scheduled backups.
-- **Observability host:** Collects metrics, logs, and dashboards via Prometheus, Loki, and Grafana, with host agents (`alloy`) reporting from every node.
-- **Kubernetes control plane:** Runs single-node `k3s` for lightweight web workloads like this site.
-- **CI runners & display relays:** Two dedicated runner hosts handle CI jobs and also double as low-latency screen-mirroring relays for the lab.
-- **Compute / sandbox node:** General-purpose Linux workstation used for testing, builds, and practicum tooling.
+## Node layout
 
-## Infrastructure as Code
+Each active Linux host has a focused role:
 
-Machine provisioning and service configuration are tracked with **Terraform** and **Ansible** in our internal cluster repository. Keeping packages, authorized keys, monitoring configs, and systemd units under version control lets us catch drift early and upgrade nodes systematically with pre-upgrade backups.
+- **Git and CI host:** Runs our internal Git server, container registry, and Terraform HTTP state backend.
+- **Database host:** Runs shared PostgreSQL 18, restricted to the lab subnet with `scram-sha-256` authentication.
+- **Observability host:** Runs Prometheus, Loki, and Grafana via Docker Compose with 30-day retention and active alerting rules. It also stores replicated nightly backups from the Git and database hosts.
+- **Kubernetes control plane:** Single-node `k3s` server running Traefik, `local-path` storage, and lightweight public web services like `sister.works`.
+- **CI runners and display relays (two nodes):** Privileged Docker-in-Docker runners for internal CI jobs. Both also run persistent Sunshine relays for lab screen sharing.
+- **Compute / sandbox node:** General-purpose Linux machine for builds and testing.
 
-## Deploying publicly without opening ports
+## Provisioning and configuration
 
-The cluster sits on a private lab network with no inbound ports forwarded from the internet. Instead:
+Terraform holds dynamic host inventory, Kubernetes scraper RBAC, and registry tokens, with remote state locked on the internal Git server. When a playbook or template hash changes, Terraform triggers the matching Ansible playbook.
 
-1. Public web services (like `sister.works`) are exposed through **Cloudflare Tunnel** — outbound-only connections from inside the cluster.
-2. Container images are built in GitHub Actions and pushed to GHCR.
-3. Because the Kubernetes API stays LAN-only, a lightweight **pull-based systemd timer** on the control plane periodically checks for a newer image digest and rolls the deployment forward automatically.
+All seven Linux hosts report metrics and journal logs via **Grafana Alloy**. Prometheus also scrapes Kubernetes cAdvisor metrics from the control plane.
 
-This keeps CI decoupled from private network credentials and avoids poking holes in campus firewalls.
+## Backups
 
-## Keeping internal and public separate
+Nightly cron jobs back up both the internal Git server and PostgreSQL 18 locally (7-day retention) and mirror those archives over the lab LAN to the observability host.
 
-One rule we enforce strictly:
+## Exposing public services safely
 
-- **Public GitHub (`labsister`)** hosts public sites, course materials, and archives.
-- **Internal infrastructure** (private Git, CI runners, database, observability, and display relays) stays strictly on the lab LAN.
+The lab network allows no inbound ports from the internet. Public and authenticated remote access go through outbound-only **Cloudflare Tunnel** connections:
 
-If you are a Lab Sister assistant looking for operational runbooks, exact host addresses, or access setup, check the internal cluster repository rather than this blog.
+1. `sister.works` is served publicly from `k3s` behind `nginx:alpine`.
+2. GitHub Actions builds the static image and pushes it to GHCR.
+3. Because the `k3s` API stays LAN-only, a systemd timer on the control plane checks for a newer image digest and rolls the deployment forward automatically.
+
+Internal admin tools and SSH access sit behind Cloudflare Zero Trust Access rather than open campus firewall ports.
+
+## Public vs. internal boundary
+
+- **GitHub (`labsister`):** Public site, course materials, and archived practicum repositories.
+- **Lab LAN:** Private Git, CI runners, PostgreSQL, observability, and display mirroring.
+
+If you are a Lab Sister assistant looking for host addresses, SSH access, or runbooks, use the internal cluster repository.

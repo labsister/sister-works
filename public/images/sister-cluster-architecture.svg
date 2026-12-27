@@ -113,11 +113,11 @@
   <!-- Row 1 -->
   <rect class="cell" x="286" y="182" width="220" height="44"/>
   <text class="t" x="298" y="201">Git &amp; CI host</text>
-  <text class="s" x="298" y="217">Private repos and automation</text>
+  <text class="s" x="298" y="217">Private repos, registry, TF state</text>
 
   <rect class="cell" x="506" y="182" width="220" height="44"/>
   <text class="t" x="518" y="201">Database host</text>
-  <text class="s" x="518" y="217">Shared PostgreSQL, daily backups</text>
+  <text class="s" x="518" y="217">PostgreSQL 18, nightly backups</text>
 
   <!-- Row 2 -->
   <rect class="cell" x="286" y="226" width="147" height="46"/>
@@ -134,5 +134,5 @@
 
   <!-- Bottom hairline footer -->
   <line class="rule" x1="20" y1="322" x2="740" y2="322"/>
-  <text class="foot" x="20" y="339">Provisioned with Terraform and Ansible. Host metrics and logs collected via alloy on all 7 nodes.</text>
+  <text class="foot" x="20" y="339">Terraform + Ansible. Grafana Alloy on all 7 nodes. Nightly Git &amp; PG backups replicated to the observability host.</text>
 </svg>
