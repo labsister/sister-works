@@ -28,6 +28,7 @@ collections:
       - { label: "Updated Date", name: "modDatetime", widget: "datetime", required: false }
       - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
       - { label: "Draft", name: "draft", widget: "boolean", default: true, required: false }
+      - { label: "Language", name: "lang", widget: "select", options: [{ label: "English", value: "en" }, { label: "Bahasa Indonesia", value: "id" }], default: "en", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: ["general"] }
       - { label: "Description", name: "description", widget: "text" }
       - { label: "Body", name: "body", widget: "markdown" }

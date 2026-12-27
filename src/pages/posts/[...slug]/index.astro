@@ -72,6 +72,7 @@ const {
   modDatetime,
   timezone,
   tags,
+  lang,
   hideEditPost,
   hideToc,
 } = post.data;
@@ -105,6 +106,7 @@ const ogImage = ogImageUrl
   description={description}
   ogImage={ogImage}
   canonicalURL={canonicalURL}
+  lang={lang}
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
 >
@@ -126,6 +128,11 @@ const ogImage = ogImageUrl
 
     <div class="my-2 flex items-center gap-2">
       <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+      {lang === "id" && (
+        <span class="text-muted-foreground font-mono text-xs uppercase tracking-wide">
+          · ID
+        </span>
+      )}
       <span
         aria-hidden="true"
         class:list={[
