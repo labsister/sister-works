@@ -7,21 +7,21 @@ draft: true
 tags:
   - infra
   - tooling
-description: How Lab Sister broadcasts a presenter's screen and audio across six wired Linux hosts using a Sunshine/Moonlight double relay and a LAN-only web controller.
+description: How Lab Sister broadcasts a presenter's screen and audio across seven wired Linux hosts using a chained Sunshine/Moonlight relay and a LAN-only web controller.
 ---
 
-During practicums and lab briefings, we need a presenter's screen on six Linux stations around the room without running HDMI splitters across benches. We built **`mirror.sister.works`** to handle that over the lab LAN with **Sunshine** and **Moonlight**.
+During practicums and lab briefings, we need a presenter's screen on seven Linux stations around the room without running HDMI splitters across benches. We built **`mirror.sister.works`** to handle that over the lab LAN with **Sunshine** and **Moonlight**.
 
-![Double-relay Sunshine and Moonlight display mirroring topology](/images/mirror-double-relay.svg)
+![Chained Sunshine and Moonlight relay topology across seven Linux displays](/images/mirror-double-relay.svg)
 
-## Why two relays
+## Why a chained relay
 
-Streaming straight from a laptop to six targets eats upload bandwidth and Wi-Fi airtime. Splitting the fan-out across our two wired runner hosts cuts the presenter's encoding work down to two streams:
+Streaming straight from a laptop to seven targets eats upload bandwidth and Wi-Fi airtime. Instead, the presenter laptop encodes **one** `1080p60` stream (`12 Mbps`) to **Relay A**, and two wired runner hosts fan it out:
 
-- **Relay A** receives stream 1 and forwards it over wired Ethernet to three lab hosts (including the host running Relay B).
-- **Relay B** receives stream 2 and forwards it over wired Ethernet to the other three lab hosts.
+- **Relay A** displays the stream on its own screen (display 1) and relays `6 Mbps` each over wired Ethernet to two other hosts plus **Relay B**.
+- **Relay B** displays that stream on its own screen (display 4) and relays `6 Mbps` each over wired Ethernet to the remaining three hosts.
 
-Both relays run as persistent systemd services (`sunshine-relay`) so they come back cleanly after reboots. Audio is routed to Sunshine's virtual stereo sink automatically when a presenter starts mirroring.
+That gives seven Linux displays from a single upstream encode. Both relays run as persistent systemd services (`sunshine-relay`) so they come back cleanly after reboots. Audio is routed to Sunshine's virtual stereo sink (`sink-sunshine-stereo`) automatically when mirroring starts and restored to the local sink when it stops.
 
 ## Locking down Sunshine defaults
 
@@ -35,7 +35,7 @@ Sunshine and Moonlight assume remote gaming, where full input control is the poi
 
 1. Connect to the lab network and open `mirror.sister.works`.
 2. On your first run, pair your laptop's Sunshine host with the relays (the UI blocks accidental re-pairing if you are already paired).
-3. Start mirroring to all six displays or target a single host.
+3. Start mirroring to all seven displays or target a single host.
 4. The status panel shows the active presenter hostname and flags disconnects if a laptop briefly drops Wi-Fi.
 5. Stop the session from the controller when you finish.
 
