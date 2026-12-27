@@ -4,30 +4,34 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-sky: var(--sky);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
-/* Light theme — Lab Sister OHL 2026 palette (warm cream, deep navy, coral pink) */
+/* Light theme — Lab Sister OHL 2026 palette (warm cream, deep navy, coral, sky) */
 :root,
 [data-theme="light"] {
   --background: #fffaf7;
   --foreground: #0f1b3d;
   --accent: #e84c6f;
   --accent-foreground: #ffffff;
+  --sky: #0284c7;
   --muted: #f5ebe6;
   --muted-foreground: #4c5878;
   --border: #eadcd5;
 }
 
-/* Dark theme — midnight navy + bright coral */
+/* Dark theme — midnight navy + coral + cyan */
 [data-theme="dark"] {
   --background: #0d1424;
   --foreground: #f4f6fb;
   --accent: #ff6b8b;
   --accent-foreground: #0d1424;
+  --sky: #38bdf8;
   --muted: #1b2742;
   --muted-foreground: #9cb0d4;
   --border: #253456;

@@ -31,7 +31,14 @@
 }
 
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent underline decoration-2 underline-offset-8;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 65% 260px at 12% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent),
+    radial-gradient(ellipse 60% 240px at 88% 0%, color-mix(in srgb, var(--sky) 7%, transparent), transparent);
+  background-repeat: no-repeat;
 }
 
 :target {

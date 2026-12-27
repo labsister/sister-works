@@ -29,7 +29,7 @@ export default defineAstroPaperConfig({
     toc: true,
   },
   socials: [
-    { name: "github", url: "https://gitlab.sister.works/labsister" },
+    { name: "github", url: "https://github.com/labsister" },
     { name: "mail", url: "mailto:labsister@std.stei.itb.ac.id" },
   ],
   shareLinks: [
