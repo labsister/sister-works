@@ -19,11 +19,11 @@ Lab Sister runs seven bare-metal Linux machines on a private campus subnet. Inst
 Each active Linux host has a focused role:
 
 - **Git and CI host:** Runs our internal Git server, container registry, and Terraform HTTP state backend.
-- **Database host:** Runs shared PostgreSQL 18, restricted to the lab subnet with `scram-sha-256` authentication.
+- **Database host:** Runs shared PostgreSQL 18, restricted to the lab subnet with `scram-sha-256` authentication. Also acts as the lab Wi-Fi hotspot and multi-WAN gateway.
 - **Observability host:** Runs Prometheus, Loki, and Grafana via Docker Compose with 30-day retention and active alerting rules. It also stores replicated nightly backups from the Git and database hosts.
 - **Kubernetes control plane:** Single-node `k3s` server running Traefik, `local-path` storage, and lightweight public web services like `sister.works`.
 - **CI runners and display relays (two nodes):** Privileged Docker-in-Docker runners for internal CI jobs. Both also run persistent Sunshine relays for lab screen sharing.
-- **Compute / sandbox node:** General-purpose Linux machine for builds and testing.
+- **Staging & sandbox node:** Bare-metal Linux machine for staging, student research workshops, builds, and testing.
 
 ## Provisioning and configuration
 

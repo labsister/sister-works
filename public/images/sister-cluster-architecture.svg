@@ -107,7 +107,7 @@
 
   <!-- Section rule: Internal LAN -->
   <line class="rule" x1="286" y1="158" x2="726" y2="158"/>
-  <text class="s" x="286" y="172">Internal LAN services (6 nodes, unreachable from the internet)</text>
+  <text class="s" x="286" y="172">Internal LAN services (6 nodes · no direct inbound ports)</text>
 
   <!-- Architectural node grid (crisp hairline joined cells) -->
   <!-- Row 1 -->
@@ -117,7 +117,7 @@
 
   <rect class="cell" x="506" y="182" width="220" height="44"/>
   <text class="t" x="518" y="201">Database host</text>
-  <text class="s" x="518" y="217">PostgreSQL 18, nightly backups</text>
+  <text class="s" x="518" y="217">PostgreSQL 18 · Wi-Fi gateway</text>
 
   <!-- Row 2 -->
   <rect class="cell" x="286" y="226" width="147" height="46"/>
@@ -129,8 +129,8 @@
   <text class="s" x="445" y="262">CI jobs + screen mirror</text>
 
   <rect class="cell" x="592" y="226" width="134" height="46"/>
-  <text class="t" x="604" y="246">Sandbox node</text>
-  <text class="s" x="604" y="262">Builds and testing</text>
+  <text class="t" x="604" y="246">Staging node</text>
+  <text class="s" x="604" y="262">Workshops &amp; testing</text>
 
   <!-- Bottom hairline footer -->
   <line class="rule" x1="20" y1="322" x2="740" y2="322"/>
