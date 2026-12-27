@@ -10,7 +10,7 @@ tags:
 description: How Lab Sister broadcasts a presenter's screen and audio across seven wired Linux hosts using a chained Sunshine/Moonlight relay and a LAN-only web controller.
 ---
 
-During practicums and lab briefings, we need a presenter's screen on seven Linux stations around the room without running HDMI splitters across benches. We built **`mirror.sister.works`** to handle that over the lab LAN with **Sunshine** and **Moonlight**.
+When we are working together in the lab (or running the occasional briefing), we sometimes want one screen mirrored across the seven Linux stations around the room without running HDMI splitters across benches. We built **`mirror.sister.works`** to handle that over the lab LAN with **Sunshine** and **Moonlight**.
 
 ![Chained Sunshine and Moonlight relay topology across seven Linux displays](/images/mirror-double-relay.svg)
 
