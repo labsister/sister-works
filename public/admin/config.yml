@@ -11,7 +11,7 @@ public_folder: /images
 
 site_url: https://sister.works
 display_url: https://sister.works
-logo_url: /brand/logo-light.png
+logo_url: /brand/logo-dark.png
 
 collections:
   - name: posts
