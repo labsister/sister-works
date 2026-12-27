@@ -1,5 +1,5 @@
 ---
-author: Lab Sister ITB
+author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:55:00Z
 title: Inside the Lab Sister Cluster
 featured: false
@@ -20,15 +20,7 @@ Our courses cover operating systems, networking, and distributed systems — run
 
 The cluster splits responsibilities across seven active Linux machines:
 
-```
-         [ Cloudflare Tunnel ]
-                   |
-       +-----------+-----------+
-       |                       |
-   [ Public ]            [ Internal ]
-   k3s Services          Git, CI/CD, DB,
-   (sister.works)        Logs, Relays
-```
+![Lab Sister seven-node cluster architecture](/images/sister-cluster-architecture.svg)
 
 - **Git & CI host:** Runs our internal Git server and automation services.
 - **Database host:** Runs shared PostgreSQL storage with scheduled backups.

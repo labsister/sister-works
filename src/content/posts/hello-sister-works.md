@@ -1,5 +1,5 @@
 ---
-author: Lab Sister ITB
+author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T16:15:00Z
 title: Welcome to sister.works
 featured: true

@@ -1,5 +1,5 @@
 ---
-author: Lab Sister ITB
+author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:56:00Z
 title: Building mirror.sister.works for Lab Screen Sharing
 featured: false
@@ -16,17 +16,7 @@ During practicums and lab briefings, presenters need everyone in the room to see
 
 Streaming straight from a single laptop to six displays wastes upload bandwidth and Wi-Fi airtime. Splitting the fan-out across two wired relay hosts keeps the presenter's machine encoding just two streams:
 
-```
-         [ Presenter Laptop ]
-                   |
-       +-----------+-----------+
-       |                       |
-  [ Relay A ]             [ Relay B ]
-       |                       |
-  +----+----+             +----+----+
-  |    |    |             |    |    |
-  D1   D2   D3            D4   D5   D6
-```
+![Double-relay Sunshine and Moonlight display mirroring topology](/images/mirror-double-relay.svg)
 
 Each relay receives one stream from the presenter and fans it out over wired Ethernet to three lab displays. Both relays run persistently as systemd services, so they stay ready even after reboots.
 
