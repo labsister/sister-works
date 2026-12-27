@@ -2,9 +2,7 @@ backend:
   name: github
   repo: labsister/sister-works
   branch: main
-  # For OAuth login in the browser, deploy a tiny GitHub OAuth proxy (e.g. Cloudflare Worker)
-  # and set base_url here. Without base_url, editors can sign in using a GitHub PAT.
-  # base_url: https://cms-auth.sister.works
+  base_url: https://cms-auth.sister.works
 
 publish_mode: editorial_workflow
 
