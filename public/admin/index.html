@@ -4,7 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>sister.works CMS</title>
+    <style>
+      :root {
+        --sui-primary-accent-color: #e84c6f;
+        --sui-primary-accent-color-light: #f06785;
+        --sui-primary-accent-color-dark: #d1385c;
+        --sui-primary-background-color: #fffaf7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --sui-primary-accent-color: #ff6b8b;
+          --sui-primary-accent-color-light: #ff859f;
+          --sui-primary-accent-color-dark: #e84c6f;
+          --sui-primary-background-color: #0d1424;
+        }
+      }
+    </style>
   </head>
   <body>
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
