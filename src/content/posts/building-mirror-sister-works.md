@@ -1,9 +1,10 @@
 ---
+title: Building mirror.sister.works for Lab Screen Sharing
 author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:56:00Z
-title: Building mirror.sister.works for Lab Screen Sharing
+modDatetime: ''
 featured: false
-draft: true
+draft: false
 tags:
   - infra
   - tooling
