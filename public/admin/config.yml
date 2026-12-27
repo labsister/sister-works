@@ -1,0 +1,51 @@
+backend:
+  name: gitlab
+  repo: labsister/sister-works
+  branch: main
+  api_root: https://gitlab.sister.works/api/v4
+  base_url: https://gitlab.sister.works
+  auth_endpoint: oauth/authorize
+  # Register a public PKCE OAuth app on gitlab.sister.works (no client secret)
+  # with redirect URI: https://sister.works/admin/
+  auth_type: pkce
+  app_id: REPLACE_WITH_GITLAB_OAUTH_APP_ID
+
+publish_mode: editorial_workflow
+
+media_folder: public/images
+public_folder: /images
+
+site_url: https://sister.works
+display_url: https://sister.works
+logo_url: /brand/logo-light.png
+
+collections:
+  - name: posts
+    label: Posts
+    folder: src/content/posts
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Author", name: "author", widget: "string", default: "Lab Sister ITB" }
+      - { label: "Publish Date", name: "pubDatetime", widget: "datetime" }
+      - { label: "Updated Date", name: "modDatetime", widget: "datetime", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Draft", name: "draft", widget: "boolean", default: true, required: false }
+      - { label: "Tags", name: "tags", widget: "list", default: ["general"] }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: pages
+    label: Pages
+    folder: src/content/pages
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }
