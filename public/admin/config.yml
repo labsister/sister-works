@@ -11,7 +11,7 @@ public_folder: /images
 
 site_url: https://sister.works
 display_url: https://sister.works
-logo_url: /favicon.svg?v=3
+logo_url: /favicon.svg?v=4
 
 collections:
   - name: posts
