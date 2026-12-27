@@ -1,0 +1,7 @@
+name = "sister-cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+routes = [
+  { pattern = "cms-auth.sister.works", custom_domain = true }
+]

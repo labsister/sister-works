@@ -1,4 +1,4 @@
-name: Build & Deploy
+name: Build & Push
 
 on:
   push:
@@ -27,26 +27,3 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository }}:${{ github.sha }}
             ghcr.io/${{ github.repository }}:latest
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: azure/setup-kubectl@v4
-
-      - name: Deploy to k3s
-        env:
-          KUBECONFIG_CONTENT: ${{ secrets.KUBECONFIG }}
-          IMAGE: ghcr.io/${{ github.repository }}:${{ github.sha }}
-        run: |
-          if [ -z "$KUBECONFIG_CONTENT" ]; then
-            echo "KUBECONFIG secret not set, skipping deploy."
-            exit 0
-          fi
-          echo "$KUBECONFIG_CONTENT" > /tmp/kubeconfig
-          export KUBECONFIG=/tmp/kubeconfig
-          sed "s|__IMAGE__|$IMAGE|g" k8s/deployment.yaml | kubectl apply -f -
-          kubectl rollout status deployment/sister-works -n sister-works --timeout=120s
-          rm -f /tmp/kubeconfig
