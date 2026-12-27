@@ -7,6 +7,7 @@ draft: false
 tags:
   - infra
   - tooling
+lang: en
 description: How Lab Sister broadcasts a presenter's screen and audio across seven wired Linux hosts using a chained Sunshine/Moonlight relay and a LAN-only web controller.
 ---
 

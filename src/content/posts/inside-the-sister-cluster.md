@@ -7,6 +7,7 @@ draft: false
 tags:
   - infra
   - systems
+lang: en
 description: How Lab Sister runs seven bare-metal Linux hosts with Terraform, Ansible, Grafana Alloy, nightly backups, and Cloudflare Tunnel.
 ---
 

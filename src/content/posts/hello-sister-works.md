@@ -7,6 +7,7 @@ draft: false
 tags:
   - announcement
   - infra
+lang: en
 description: Lab Sister's home for technical writeups, practicum guides, and cluster notes.
 ---
 
