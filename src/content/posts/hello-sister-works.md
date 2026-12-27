@@ -20,4 +20,4 @@ Welcome to **sister.works** — the blog and documentation home for the Parallel
 
 ## Writing a post
 
-Lab assistants can commit Markdown directly under `src/content/posts/` or open `/admin` to write in the browser with draft persistence and Merge Request workflows on `gitlab.sister.works`.
+Lab assistants can commit Markdown directly under `src/content/posts/` or open `/admin` to write in the browser with draft persistence and Pull Request workflows on `github.com/labsister/sister-works`.

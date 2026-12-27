@@ -20,8 +20,6 @@ spec:
       labels:
         app: sister-works
     spec:
-      imagePullSecrets:
-        - name: gitlab-registry
       containers:
         - name: web
           image: __IMAGE__

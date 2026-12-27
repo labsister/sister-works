@@ -1,14 +1,10 @@
 backend:
-  name: gitlab
+  name: github
   repo: labsister/sister-works
   branch: main
-  api_root: https://gitlab.sister.works/api/v4
-  base_url: https://gitlab.sister.works
-  auth_endpoint: oauth/authorize
-  # Register a public PKCE OAuth app on gitlab.sister.works (no client secret)
-  # with redirect URI: https://sister.works/admin/
-  auth_type: pkce
-  app_id: REPLACE_WITH_GITLAB_OAUTH_APP_ID
+  # For OAuth login in the browser, deploy a tiny GitHub OAuth proxy (e.g. Cloudflare Worker)
+  # and set base_url here. Without base_url, editors can sign in using a GitHub PAT.
+  # base_url: https://cms-auth.sister.works
 
 publish_mode: editorial_workflow
 
