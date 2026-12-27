@@ -2,7 +2,6 @@
 title: Inside the Lab Sister Cluster
 author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:55:00Z
-modDatetime: ''
 featured: false
 draft: false
 tags:
@@ -50,5 +49,3 @@ Internal admin tools and SSH access sit behind Cloudflare Zero Trust Access rath
 
 - **GitHub (`labsister`):** Public site, course materials, and archived practicum repositories.
 - **Lab LAN:** Private Git, CI runners, PostgreSQL, observability, and display mirroring.
-
-If you are a Lab Sister assistant looking for host addresses, SSH access, or runbooks, use the internal cluster repository.

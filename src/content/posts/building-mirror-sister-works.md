@@ -2,7 +2,6 @@
 title: Building mirror.sister.works for Lab Screen Sharing
 author: Darrel Adinarya Sunanda
 pubDatetime: 2026-12-27T18:56:00Z
-modDatetime: ''
 featured: false
 draft: false
 tags:
@@ -39,5 +38,3 @@ Sunshine and Moonlight assume remote gaming, where full input control is the poi
 3. Start mirroring to all seven displays or target a single host.
 4. The status panel shows the active presenter hostname and flags disconnects if a laptop briefly drops Wi-Fi.
 5. Stop the session from the controller when you finish.
-
-Exact host addresses, SSH setup, and CLI usage live in the internal cluster repository.
