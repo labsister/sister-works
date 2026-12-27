@@ -1,98 +1,138 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 310" role="img" aria-label="Lab Sister seven-node cluster architecture">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 348" role="img" aria-label="Lab Sister seven-node cluster architecture">
+  <defs>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#e84c6f"/>
+    </marker>
+  </defs>
   <style>
-    .bg { fill: #fffaf7; stroke: #eadcd5; }
-    .panel { fill: #f7efe9; stroke: #e3d2c9; }
-    .card { fill: #ffffff; stroke: #d9c7be; }
-    .edge { fill: none; stroke: #9aa3b2; stroke-width: 1.5; }
-    .edge-coral { fill: none; stroke: #e84c6f; stroke-width: 1.75; }
-    .edge-sky { fill: none; stroke: #0284c7; stroke-width: 1.75; }
-    .title { fill: #0f1b3d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; }
-    .sub { fill: #4a5568; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 10.5px; }
-    .mono { fill: #4a5568; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 10px; }
-    .kicker { fill: #64748b; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; }
-    .badge-coral { fill: #fde8ed; stroke: #e84c6f; }
-    .badge-coral-text { fill: #b8294a; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 9.5px; font-weight: 600; }
-    .badge-sky { fill: #e0f2fe; stroke: #0284c7; }
-    .badge-sky-text { fill: #0369a1; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 9.5px; font-weight: 600; }
-    .dot-coral { fill: #e84c6f; }
-    .dot-sky { fill: #0284c7; }
-    .dot-navy { fill: #0f1b3d; }
+    .canvas { fill: #ffffff; }
+    .zone { fill: #f8fafc; stroke: #0f1b3d; stroke-width: 1.25; }
+    .zone-hdr { fill: #0f1b3d; }
+    .zone-title { fill: #ffffff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .zone-meta { fill: #cbd5e1; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 400; }
+    .cell { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1; }
+    .cell-pub { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.25; }
+    .ext { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.25; }
+    .ext-accent { fill: #e84c6f; }
+    .ext-sky { fill: #0284c7; }
+    .t { fill: #0f1b3d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .s { fill: #475569; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+    .lbl { fill: #334155; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 500; }
+    .mono { fill: #475569; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 10px; }
+    .foot { fill: #64748b; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+    .rule { stroke: #cbd5e1; stroke-width: 1; }
+    .rule-strong { stroke: #0f1b3d; stroke-width: 1.5; }
+    .dash-box { fill: none; stroke: #e84c6f; stroke-width: 1.25; stroke-dasharray: 5 4; }
+    .boundary-lbl { fill: #b8294a; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 600; }
+    .e-sky { fill: none; stroke: #0284c7; stroke-width: 1.5; }
+    .e-coral { fill: none; stroke: #e84c6f; stroke-width: 1.5; }
+    .e-muted { fill: none; stroke: #64748b; stroke-width: 1.35; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1424; stroke: #253456; }
-      .panel { fill: #131d33; stroke: #253456; }
-      .card { fill: #18243e; stroke: #2c3e66; }
-      .edge { stroke: #475569; }
-      .edge-coral { stroke: #ff6b8b; }
-      .edge-sky { stroke: #38bdf8; }
-      .title { fill: #f4f6fb; }
-      .sub { fill: #a8b3cf; }
+      .canvas { fill: #0d1424; }
+      .zone { fill: #111a2e; stroke: #334155; }
+      .zone-hdr { fill: #1e2d4d; }
+      .zone-title { fill: #f8fafc; }
+      .zone-meta { fill: #94a3b8; }
+      .cell { fill: #0f172a; stroke: #253456; }
+      .cell-pub { fill: #0c2338; stroke: #38bdf8; }
+      .ext { fill: #111a2e; stroke: #334155; }
+      .t { fill: #f1f5f9; }
+      .s { fill: #94a3b8; }
+      .lbl { fill: #cbd5e1; }
       .mono { fill: #94a3b8; }
-      .kicker { fill: #8fa0c0; }
-      .badge-coral { fill: #2f1726; stroke: #ff6b8b; }
-      .badge-coral-text { fill: #ff8ea7; }
-      .badge-sky { fill: #102a43; stroke: #38bdf8; }
-      .badge-sky-text { fill: #7dd3fc; }
-      .dot-coral { fill: #ff6b8b; }
-      .dot-sky { fill: #38bdf8; }
-      .dot-navy { fill: #cbd5e1; }
+      .foot { fill: #94a3b8; }
+      .rule { stroke: #253456; }
+      .rule-strong { stroke: #475569; }
+      .dash-box { stroke: #ff6b8b; }
+      .boundary-lbl { fill: #ff8ea7; }
     }
   </style>
 
-  <!-- Outer frame -->
-  <rect class="bg" x="1" y="1" width="678" height="308" rx="14" stroke-width="1"/>
+  <!-- Clean full canvas -->
+  <rect class="canvas" width="760" height="348"/>
 
-  <!-- Top: Cloudflare Tunnel -->
-  <rect class="badge-coral" x="210" y="20" width="260" height="46" rx="10" stroke-width="1.25"/>
-  <circle class="dot-coral" cx="232" cy="43" r="4"/>
-  <text class="title" x="246" y="40">Cloudflare Tunnel</text>
-  <text class="mono" x="246" y="54">outbound-only · no open ports</text>
+  <!-- Left column: External CI + Tunnel -->
+  <rect class="ext" x="20" y="34" width="164" height="58"/>
+  <rect class="ext-sky" x="20" y="34" width="3.5" height="58"/>
+  <text class="t" x="34" y="57">GitHub Actions</text>
+  <text class="s" x="34" y="75">Builds static site image</text>
 
-  <!-- Connectors from tunnel -->
-  <path class="edge-sky" d="M 275 66 V 86 H 134 V 104"/>
-  <path class="edge" d="M 405 66 V 86 H 460 V 104" stroke-dasharray="4 3"/>
+  <path class="e-sky" d="M 102 92 V 116" marker-end="url(#arr-sky)"/>
+  <text class="lbl" x="110" y="108">push</text>
 
-  <!-- Left panel: Public k3s -->
-  <rect class="panel" x="22" y="104" width="224" height="156" rx="10" stroke-width="1"/>
-  <text class="kicker" x="38" y="124">PUBLIC WORKLOAD</text>
+  <rect class="ext" x="20" y="118" width="164" height="52"/>
+  <rect class="ext-sky" x="20" y="118" width="3.5" height="52"/>
+  <text class="t" x="34" y="140">GHCR</text>
+  <text class="mono" x="34" y="157">sister-works:latest</text>
 
-  <rect class="card" x="38" y="136" width="192" height="50" rx="8" stroke-width="1"/>
-  <circle class="dot-sky" cx="54" cy="156" r="3.5"/>
-  <text class="title" x="66" y="159">k3s Control Plane</text>
-  <text class="sub" x="50" y="176">1 node · pull-based auto-update</text>
+  <!-- Firewall / tunnel divider -->
+  <line class="dash-box" x1="228" y1="22" x2="228" y2="294"/>
+  <text class="boundary-lbl" x="228" y="308" text-anchor="middle">No inbound ports</text>
 
-  <path class="edge-sky" d="M 134 186 V 202"/>
-  <rect class="badge-sky" x="38" y="202" width="192" height="42" rx="8" stroke-width="1"/>
-  <text class="badge-sky-text" x="134" y="220" text-anchor="middle">sister.works</text>
-  <text class="mono" x="134" y="234" text-anchor="middle">static site · GHCR image</text>
+  <!-- Outbound Cloudflare Tunnel -->
+  <rect class="ext" x="20" y="218" width="164" height="62"/>
+  <rect class="ext-accent" x="20" y="218" width="3.5" height="62"/>
+  <text class="t" x="34" y="241">Cloudflare Tunnel</text>
+  <text class="s" x="34" y="259">Public edge for</text>
+  <text class="mono" x="34" y="272">sister.works</text>
 
-  <!-- Right panel: Internal LAN -->
-  <rect class="panel" x="262" y="104" width="396" height="156" rx="10" stroke-width="1"/>
-  <text class="kicker" x="278" y="124">INTERNAL LAN · 6 MORE NODES</text>
+  <!-- Right zone: Lab Sister Cluster -->
+  <rect class="zone" x="272" y="34" width="468" height="252"/>
+  <rect class="zone-hdr" x="272" y="34" width="468" height="32"/>
+  <text class="zone-title" x="286" y="54">Lab Sister cluster</text>
+  <text class="zone-meta" x="726" y="54" text-anchor="end">7 bare-metal Linux nodes · private LAN</text>
 
+  <!-- Public workload row -->
+  <rect class="cell-pub" x="286" y="82" width="440" height="60"/>
+  <text class="t" x="300" y="105">k3s control plane</text>
+  <text class="s" x="300" y="123">Runs sister.works behind nginx:alpine</text>
+  <text class="mono" x="712" y="105" text-anchor="end">1 node</text>
+  <text class="s" x="712" y="123" text-anchor="end">pull timer updates image</text>
+
+  <!-- Pull image arrow GHCR -> k3s -->
+  <path class="e-sky" d="M 286 112 H 204 V 144 H 186" stroke-dasharray="4 3" marker-end="url(#arr-sky)"/>
+  <rect class="canvas" x="200" y="92" width="68" height="15"/>
+  <text class="lbl" x="234" y="103" text-anchor="middle">pulls image</text>
+
+  <!-- Outbound tunnel arrow k3s -> Cloudflare -->
+  <path class="e-coral" d="M 286 128 H 246 V 249 H 186" marker-end="url(#arr-coral)"/>
+  <rect class="canvas" x="190" y="229" width="54" height="15"/>
+  <text class="lbl" x="217" y="240" text-anchor="middle">outbound</text>
+
+  <!-- Section rule: Internal LAN -->
+  <line class="rule" x1="286" y1="158" x2="726" y2="158"/>
+  <text class="s" x="286" y="172">Internal LAN services (6 nodes, unreachable from the internet)</text>
+
+  <!-- Architectural node grid (crisp hairline joined cells) -->
   <!-- Row 1 -->
-  <rect class="card" x="278" y="136" width="176" height="50" rx="8" stroke-width="1"/>
-  <circle class="dot-navy" cx="294" cy="156" r="3"/>
-  <text class="title" x="305" y="159">Git &amp; CI Host</text>
-  <text class="sub" x="290" y="176">private repos · automation</text>
+  <rect class="cell" x="286" y="182" width="220" height="44"/>
+  <text class="t" x="298" y="201">Git &amp; CI host</text>
+  <text class="s" x="298" y="217">Private repos and automation</text>
 
-  <rect class="card" x="466" y="136" width="176" height="50" rx="8" stroke-width="1"/>
-  <circle class="dot-navy" cx="482" cy="156" r="3"/>
-  <text class="title" x="493" y="159">Database Host</text>
-  <text class="sub" x="478" y="176">PostgreSQL · daily backups</text>
+  <rect class="cell" x="506" y="182" width="220" height="44"/>
+  <text class="t" x="518" y="201">Database host</text>
+  <text class="s" x="518" y="217">Shared PostgreSQL, daily backups</text>
 
   <!-- Row 2 -->
-  <rect class="card" x="278" y="196" width="116" height="48" rx="8" stroke-width="1"/>
-  <text class="title" x="336" y="217" text-anchor="middle">Observability</text>
-  <text class="sub" x="336" y="233" text-anchor="middle">Prom · Loki · Grafana</text>
+  <rect class="cell" x="286" y="226" width="147" height="46"/>
+  <text class="t" x="298" y="246">Observability</text>
+  <text class="s" x="298" y="262">Prom · Loki · Grafana</text>
 
-  <rect class="card" x="402" y="196" width="124" height="48" rx="8" stroke-width="1"/>
-  <text class="title" x="464" y="217" text-anchor="middle">2× Runners</text>
-  <text class="sub" x="464" y="233" text-anchor="middle">CI + display relays</text>
+  <rect class="cell" x="433" y="226" width="159" height="46"/>
+  <text class="t" x="445" y="246">Runners &amp; relays (×2)</text>
+  <text class="s" x="445" y="262">CI jobs + screen mirror</text>
 
-  <rect class="card" x="534" y="196" width="108" height="48" rx="8" stroke-width="1"/>
-  <text class="title" x="588" y="217" text-anchor="middle">Sandbox</text>
-  <text class="sub" x="588" y="233" text-anchor="middle">builds &amp; testing</text>
+  <rect class="cell" x="592" y="226" width="134" height="46"/>
+  <text class="t" x="604" y="246">Sandbox node</text>
+  <text class="s" x="604" y="262">Builds and testing</text>
 
-  <!-- Footer -->
-  <text class="mono" x="340" y="286" text-anchor="middle">Managed with Terraform &amp; Ansible · alloy agents reporting from all 7 nodes</text>
+  <!-- Bottom hairline footer -->
+  <line class="rule" x1="20" y1="322" x2="740" y2="322"/>
+  <text class="foot" x="20" y="339">Provisioned with Terraform and Ansible. Host metrics and logs collected via alloy on all 7 nodes.</text>
 </svg>

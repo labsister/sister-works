@@ -1,107 +1,114 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" role="img" aria-label="Double-relay Sunshine and Moonlight display mirroring topology">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 284" role="img" aria-label="Double-relay Sunshine and Moonlight display mirroring topology">
+  <defs>
+    <marker id="m-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#e84c6f"/>
+    </marker>
+    <marker id="m-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0284c7"/>
+    </marker>
+  </defs>
   <style>
-    .bg { fill: #fffaf7; stroke: #eadcd5; }
-    .panel { fill: #f7efe9; stroke: #e3d2c9; }
-    .card { fill: #ffffff; stroke: #d9c7be; }
-    .edge { fill: none; stroke: #9aa3b2; stroke-width: 1.5; }
-    .edge-coral { fill: none; stroke: #e84c6f; stroke-width: 1.85; }
-    .edge-sky { fill: none; stroke: #0284c7; stroke-width: 1.65; }
-    .title { fill: #0f1b3d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; }
-    .sub { fill: #4a5568; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 10.5px; }
-    .mono { fill: #4a5568; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 10px; }
-    .pill { fill: #fffaf7; stroke: #e3d2c9; }
-    .badge-coral { fill: #fde8ed; stroke: #e84c6f; }
-    .badge-sky { fill: #e0f2fe; stroke: #0284c7; }
-    .dot-coral { fill: #e84c6f; }
-    .dot-sky { fill: #0284c7; }
-    .d-label { fill: #0f1b3d; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; font-weight: 600; }
+    .canvas { fill: #ffffff; }
+    .hdr-box { fill: #ffffff; stroke: #0f1b3d; stroke-width: 1.25; }
+    .hdr-bar { fill: #0f1b3d; }
+    .hdr-title { fill: #ffffff; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; }
+    .hdr-meta { fill: #cbd5e1; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+    .relay { fill: #f0f9ff; stroke: #0284c7; stroke-width: 1.25; }
+    .relay-top { fill: #0284c7; }
+    .cell { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+    .t { fill: #0f1b3d; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; }
+    .s { fill: #475569; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+    .lbl { fill: #334155; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 10.5px; font-weight: 500; }
+    .mono { fill: #475569; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-size: 10px; }
+    .foot { fill: #64748b; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; font-size: 11px; }
+    .rule { stroke: #cbd5e1; stroke-width: 1; }
+    .e-coral { fill: none; stroke: #e84c6f; stroke-width: 1.6; }
+    .e-sky { fill: none; stroke: #0284c7; stroke-width: 1.45; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #0d1424; stroke: #253456; }
-      .panel { fill: #131d33; stroke: #253456; }
-      .card { fill: #18243e; stroke: #2c3e66; }
-      .edge { stroke: #475569; }
-      .edge-coral { stroke: #ff6b8b; }
-      .edge-sky { stroke: #38bdf8; }
-      .title { fill: #f4f6fb; }
-      .sub { fill: #a8b3cf; }
+      .canvas { fill: #0d1424; }
+      .hdr-box { fill: #111a2e; stroke: #334155; }
+      .hdr-bar { fill: #1e2d4d; }
+      .hdr-title { fill: #f8fafc; }
+      .hdr-meta { fill: #94a3b8; }
+      .relay { fill: #0c2338; stroke: #38bdf8; }
+      .relay-top { fill: #38bdf8; }
+      .cell { fill: #111a2e; stroke: #253456; }
+      .t { fill: #f1f5f9; }
+      .s { fill: #94a3b8; }
+      .lbl { fill: #cbd5e1; }
       .mono { fill: #94a3b8; }
-      .pill { fill: #0d1424; stroke: #253456; }
-      .badge-coral { fill: #2f1726; stroke: #ff6b8b; }
-      .badge-sky { fill: #102a43; stroke: #38bdf8; }
-      .dot-coral { fill: #ff6b8b; }
-      .dot-sky { fill: #38bdf8; }
-      .d-label { fill: #e2e8f0; }
+      .foot { fill: #94a3b8; }
+      .rule { stroke: #253456; }
     }
   </style>
 
-  <!-- Outer frame -->
-  <rect class="bg" x="1" y="1" width="678" height="298" rx="14" stroke-width="1"/>
+  <!-- Clean full canvas -->
+  <rect class="canvas" width="760" height="284"/>
 
   <!-- Presenter Laptop -->
-  <rect class="badge-coral" x="216" y="22" width="248" height="52" rx="10" stroke-width="1.25"/>
-  <circle class="dot-coral" cx="238" cy="48" r="4.5"/>
-  <text class="title" x="252" y="45">Presenter Laptop</text>
-  <text class="mono" x="252" y="61">Sunshine · view-only input</text>
+  <rect class="hdr-box" x="210" y="18" width="340" height="58"/>
+  <rect class="hdr-bar" x="210" y="18" width="340" height="28"/>
+  <text class="hdr-title" x="224" y="36">Presenter laptop</text>
+  <text class="hdr-meta" x="536" y="36" text-anchor="end">Sunshine host</text>
+  <text class="s" x="224" y="63">Encodes 2 streams · keyboard, mouse &amp; controller disabled</text>
 
-  <!-- Edges Presenter -> Relays -->
-  <path class="edge-coral" d="M 290 74 V 98 H 176 V 120"/>
-  <path class="edge-coral" d="M 390 74 V 98 H 504 V 120"/>
-
-  <!-- Stream pills -->
-  <rect class="pill" x="196" y="88" width="68" height="19" rx="9.5" stroke-width="1"/>
-  <text class="mono" x="230" y="101" text-anchor="middle">stream 1</text>
-
-  <rect class="pill" x="416" y="88" width="68" height="19" rx="9.5" stroke-width="1"/>
-  <text class="mono" x="450" y="101" text-anchor="middle">stream 2</text>
+  <!-- Orthogonal edges to relays -->
+  <path class="e-coral" d="M 305 76 V 98 H 188 V 118" marker-end="url(#m-coral)"/>
+  <path class="e-coral" d="M 455 76 V 98 H 572 V 118" marker-end="url(#m-coral)"/>
+  <text class="lbl" x="246" y="92" text-anchor="middle">stream 1</text>
+  <text class="lbl" x="514" y="92" text-anchor="middle">stream 2</text>
 
   <!-- Relay A -->
-  <rect class="badge-sky" x="86" y="120" width="180" height="46" rx="10" stroke-width="1.2"/>
-  <circle class="dot-sky" cx="106" cy="143" r="4"/>
-  <text class="title" x="119" y="141">Relay A</text>
-  <text class="sub" x="119" y="156">wired Ethernet · fan-out ×3</text>
+  <rect class="relay" x="56" y="120" width="264" height="44"/>
+  <rect class="relay-top" x="56" y="120" width="264" height="3"/>
+  <text class="t" x="70" y="140">Relay A</text>
+  <text class="s" x="70" y="155">Runner host · wired Ethernet fan-out</text>
+  <text class="mono" x="306" y="140" text-anchor="end">×3</text>
 
   <!-- Relay B -->
-  <rect class="badge-sky" x="414" y="120" width="180" height="46" rx="10" stroke-width="1.2"/>
-  <circle class="dot-sky" cx="434" cy="143" r="4"/>
-  <text class="title" x="447" y="141">Relay B</text>
-  <text class="sub" x="447" y="156">wired Ethernet · fan-out ×3</text>
+  <rect class="relay" x="440" y="120" width="264" height="44"/>
+  <rect class="relay-top" x="440" y="120" width="264" height="3"/>
+  <text class="t" x="454" y="140">Relay B</text>
+  <text class="s" x="454" y="155">Runner host · wired Ethernet fan-out</text>
+  <text class="mono" x="690" y="140" text-anchor="end">×3</text>
 
   <!-- Fan-out edges Relay A -->
-  <path class="edge-sky" d="M 176 166 V 188 H 76 V 206"/>
-  <path class="edge-sky" d="M 176 166 V 206"/>
-  <path class="edge-sky" d="M 176 166 V 188 H 276 V 206"/>
+  <path class="e-sky" d="M 188 164 V 180 H 92 V 196" marker-end="url(#m-sky)"/>
+  <path class="e-sky" d="M 188 164 V 196" marker-end="url(#m-sky)"/>
+  <path class="e-sky" d="M 188 164 V 180 H 284 V 196" marker-end="url(#m-sky)"/>
 
   <!-- Fan-out edges Relay B -->
-  <path class="edge-sky" d="M 504 166 V 188 H 404 V 206"/>
-  <path class="edge-sky" d="M 504 166 V 206"/>
-  <path class="edge-sky" d="M 504 166 V 188 H 604 V 206"/>
+  <path class="e-sky" d="M 572 164 V 180 H 476 V 196" marker-end="url(#m-sky)"/>
+  <path class="e-sky" d="M 572 164 V 196" marker-end="url(#m-sky)"/>
+  <path class="e-sky" d="M 572 164 V 180 H 668 V 196" marker-end="url(#m-sky)"/>
 
-  <!-- Displays 1-3 -->
-  <rect class="card" x="34" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="76" y="226" text-anchor="middle">Display 1</text>
-  <text class="mono" x="76" y="239" text-anchor="middle">Moonlight</text>
+  <!-- Hairline-joined display strip A -->
+  <rect class="cell" x="44" y="198" width="96" height="42"/>
+  <text class="t" x="92" y="216" text-anchor="middle">Display 1</text>
+  <text class="s" x="92" y="231" text-anchor="middle">Moonlight</text>
 
-  <rect class="card" x="134" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="176" y="226" text-anchor="middle">Display 2</text>
-  <text class="mono" x="176" y="239" text-anchor="middle">Moonlight</text>
+  <rect class="cell" x="140" y="198" width="96" height="42"/>
+  <text class="t" x="188" y="216" text-anchor="middle">Display 2</text>
+  <text class="s" x="188" y="231" text-anchor="middle">Moonlight</text>
 
-  <rect class="card" x="234" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="276" y="226" text-anchor="middle">Display 3</text>
-  <text class="mono" x="276" y="239" text-anchor="middle">Moonlight</text>
+  <rect class="cell" x="236" y="198" width="96" height="42"/>
+  <text class="t" x="284" y="216" text-anchor="middle">Display 3</text>
+  <text class="s" x="284" y="231" text-anchor="middle">Moonlight</text>
 
-  <!-- Displays 4-6 -->
-  <rect class="card" x="362" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="404" y="226" text-anchor="middle">Display 4</text>
-  <text class="mono" x="404" y="239" text-anchor="middle">Moonlight</text>
+  <!-- Hairline-joined display strip B -->
+  <rect class="cell" x="428" y="198" width="96" height="42"/>
+  <text class="t" x="476" y="216" text-anchor="middle">Display 4</text>
+  <text class="s" x="476" y="231" text-anchor="middle">Moonlight</text>
 
-  <rect class="card" x="462" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="504" y="226" text-anchor="middle">Display 5</text>
-  <text class="mono" x="504" y="239" text-anchor="middle">Moonlight</text>
+  <rect class="cell" x="524" y="198" width="96" height="42"/>
+  <text class="t" x="572" y="216" text-anchor="middle">Display 5</text>
+  <text class="s" x="572" y="231" text-anchor="middle">Moonlight</text>
 
-  <rect class="card" x="562" y="206" width="84" height="40" rx="8" stroke-width="1"/>
-  <text class="d-label" x="604" y="226" text-anchor="middle">Display 6</text>
-  <text class="mono" x="604" y="239" text-anchor="middle">Moonlight</text>
+  <rect class="cell" x="620" y="198" width="96" height="42"/>
+  <text class="t" x="668" y="216" text-anchor="middle">Display 6</text>
+  <text class="s" x="668" y="231" text-anchor="middle">Moonlight</text>
 
-  <!-- Footer -->
-  <text class="mono" x="340" y="276" text-anchor="middle">Controlled via mirror.sister.works · LAN-only · caller-IP locked</text>
+  <!-- Bottom hairline footer -->
+  <line class="rule" x1="20" y1="258" x2="740" y2="258"/>
+  <text class="foot" x="20" y="275">Control plane: mirror.sister.works (LAN-only, caller-IP locked, confirmation required for takeover or stop all).</text>
 </svg>
