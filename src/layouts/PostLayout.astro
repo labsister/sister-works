@@ -4,6 +4,7 @@ import config from "@/config";
 
 type Props = {
   title?: string;
+  author?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
@@ -16,6 +17,7 @@ const { site } = config;
 
 const {
   title,
+  author,
   description,
   ogImage,
   canonicalURL,
@@ -34,7 +36,7 @@ const structuredData = {
   author: [
     {
       "@type": "Person",
-      name: site.author,
+      name: author ?? site.author,
       ...(site.profile && { url: site.profile }),
     },
   ],
