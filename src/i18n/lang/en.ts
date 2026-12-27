@@ -46,10 +46,10 @@ export default {
     tagsDesc: "All the tags used in posts.",
 
     postsTitle: "Posts",
-    postsDesc: "All the articles I've posted.",
+    postsDesc: "All the articles we've posted.",
 
     archivesTitle: "Archives",
-    archivesDesc: "All the articles I've archived.",
+    archivesDesc: "All the articles we've archived.",
 
     searchTitle: "Search",
     searchDesc: "Search any article ...",

@@ -18,6 +18,6 @@ Welcome to **sister.works** — the blog and documentation home for the Parallel
 - Practicum guides and tooling walkthroughs for **IF1230**, **IF2130**, **IF2230**, **IF3130**, **II2130**, and **II2120**.
 - Infrastructure notes from running Lab Sister's own cluster.
 
-## Writing a post
+## Contributing
 
-Lab assistants can commit Markdown directly under `src/content/posts/` or open `/admin` to write in the browser with draft persistence and Pull Request workflows on `github.com/labsister/sister-works`.
+Posts are written and maintained by Lab Sister assistants on [github.com/labsister/sister-works](https://github.com/labsister/sister-works).

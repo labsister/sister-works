@@ -2,7 +2,7 @@
 
 Website and blog for the **Parallel & Distributed Systems Laboratory (Lab Sister)**, STEI ITB — live at [sister.works](https://sister.works).
 
-Built with [Astro](https://astro.build), Tailwind CSS, Pagefind search, and [Sveltia CMS](https://github.com/sveltia/sveltia-cms) at `/admin`. Deployed as a static `nginx:alpine` image on Lab Sister's k3s cluster via GitHub Actions and Cloudflare Tunnel.
+Built with [Astro](https://astro.build), Tailwind CSS, Pagefind search, and [Sveltia CMS](https://github.com/sveltia/sveltia-cms) at `/admin`. Deployed as a static `nginx:alpine` image on Lab Sister's k3s cluster via GitHub Actions (GHCR build), a pull-based update timer on the cluster, and Cloudflare Tunnel.
 
 ## Local Development
 
@@ -24,7 +24,8 @@ npm run build    # type-check + build + pagefind index
 - `src/styles/theme.css` — OHL 2026 palette (warm cream, deep navy, coral, sky)
 - `public/admin/` — Sveltia CMS config
 - `public/brand/` — Lab Sister OHL 2026 logo assets
-- `k8s/deployment.yaml` — Kubernetes Deployment & Service (`NodePort 30080`)
+- `cms-auth/` — Cloudflare Worker OAuth proxy for Sveltia CMS (`/admin`)
+- `k8s/deployment.yaml` — Kubernetes Deployment & Service
 
 ## License
 
